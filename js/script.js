@@ -1,6 +1,42 @@
 (function () {
   'use strict';
 
+  /* ---------- scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length) {
+    if ('IntersectionObserver' in window) {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('in-view'); });
+    }
+  }
+
+  /* ---------- hero menu follows scroll position, like a game menu cursor ---------- */
+  var menuItems = document.querySelectorAll('.menu-item');
+  var trackedSections = document.querySelectorAll('section[id]:not(.hero), footer[id]');
+  if (menuItems.length && trackedSections.length && 'IntersectionObserver' in window) {
+    var menuByHash = {};
+    menuItems.forEach(function (item) { menuByHash[item.getAttribute('href')] = item; });
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var link = menuByHash['#' + entry.target.id];
+        if (!link) return;
+        menuItems.forEach(function (item) { item.classList.remove('selected'); });
+        link.classList.add('selected');
+      });
+    }, { threshold: 0, rootMargin: '-45% 0px -45% 0px' });
+    trackedSections.forEach(function (sec) { sectionObserver.observe(sec); });
+  }
+
   /* ---------- hero video: use it if assets/hero-bg.mp4 exists, else keep the CSS scene ---------- */
   var heroVideo = document.getElementById('heroVideo');
   if (heroVideo) {
