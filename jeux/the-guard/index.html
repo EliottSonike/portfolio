@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jouer à The Guard : Surveillance</title>
+<style>
+@font-face { font-family: Hanken; src: url(../../polices/hanken.woff2) format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box } body { margin: 0; min-height: 100vh; background: #0b0d0e; color: #ebe7da; font: 400 1.0625rem/1.55 Hanken, system-ui, sans-serif }
+a { color: #9fe3c4 } :focus-visible { outline: 3px solid #9fe3c4; outline-offset: 3px }
+#avant { max-width: 900px; margin: 0 auto; padding: 28px 24px 60px } h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; line-height: .95; margin: 40px 0 16px }
+button { font: inherit; font-weight: 700; font-size: 1.2rem; background: #9fe3c4; color: #0b0d0e; border: 0; border-radius: 4px; padding: 14px 26px; cursor: pointer; margin: 14px 0 6px }
+table { border-collapse: collapse; margin-top: 26px; width: 100%; max-width: 560px } th { text-align: left; font-weight: 400; color: #bcb8ab } td { font-weight: 600 } th, td { padding: 7px 0; border-top: 1px solid #2e3233 }
+.doux { color: #bcb8ab } iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #000 }
+</style></head><body>
+<main id="avant">
+  <a href="../../index.html#projet/guard">Retour au portfolio</a>
+  <h1>The Guard : Surveillance</h1>
+  <p>Jeu d’horreur, avec des sons forts et des sursauts. Mets un casque si tu peux.</p>
+  <button id="go" type="button">Lancer le jeu</button>
+  <p class="doux">Environ 80 Mo à charger. Il faut un ordinateur, avec clavier et souris. L’éclairage est simplifié par rapport à la <a href="https://froshe.itch.io/the-gard-surveillance">version Windows et Linux</a>.</p>
+  <table>
+    <tr><th>Se déplacer</th><td>ZQSD</td></tr><tr><th>Courir</th><td>Maj</td></tr><tr><th>Interagir</th><td>E</td></tr>
+    <tr><th>Changer de caméra</th><td>Q et D, ou les flèches</td></tr><tr><th>Inventaire</th><td>Tab</td></tr><tr><th>Prendre un médicament</th><td>R</td></tr><tr><th>Pause</th><td>Échap</td></tr>
+  </table>
+</main>
+<script>
+document.getElementById('go').addEventListener('click', function () {
+  var f = document.createElement('iframe'); f.src = 'jeu/index.html'; f.title = 'The Guard : Surveillance'; f.allow = 'fullscreen; autoplay; gamepad';
+  document.body.appendChild(f); document.getElementById('avant').hidden = true; f.focus();
+});
+</script></body></html>
