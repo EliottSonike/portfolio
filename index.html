@@ -26,9 +26,10 @@
       <h2>À propos</h2>
       <div class="deux">
         <div>
-          <p>Après une licence d’informatique à Rennes, je suis parti à Montpellier pour le master IMAGINE, qui mélange jeu vidéo, image 3D et intelligence artificielle.</p>
-          <p>Je code des jeux avec Godot, seul ou en équipe, et j’ai participé à plusieurs game jams. Plus tard, je veux devenir développeur de jeux vidéo.</p>
-          <p>En dehors des cours, j’aime jouer aux jeux vidéo avec mes amis, faire du sport et de la musique.</p>
+          <p>Je suis en Master IMAGINE à Montpellier, un parcours d’informatique tourné vers le jeu vidéo, l’image 3D et l’intelligence artificielle. A l’avenir, j’aimerais faire de développeur de jeux vidéo mon métier.</p>
+          <p>Je code mes jeux sur Godot, seul ou en equipe. Récemment lors d’une game jam "IMAJAM" en equipe de 3 et aussi seul sur un metroid vania depuis plusieurs mois.</p>
+          <p>En dehors des cours, j’aime faire du volley ball, de la musique, jouer à des jeux vidéo et à Donjons &amp; Dragons.</p>
+          <p>Je cherche un stage en développement de jeux vidéo.</p>
           <p><a class="bouton" href="CV-Eliott-Melon.pdf" target="_blank">Voir mon CV</a></p>
         </div>
         <dl>
@@ -55,11 +56,11 @@
         <div>
           <h3>Développeur à la SNCF</h3>
           <p class="cadre">Centre d’ingénierie du matériel (CIM), Le Mans<br>Mai à juillet 2026, 12 semaines</p>
-          <p class="suite-stage">Le stage devait durer 6 semaines. Il a été prolongé à 12, avec une seconde mission.</p>
+          <p class="suite-stage">Le stage devait initialement durer 6 semaines mais a été prolongé à 12 semaines, on m’a confié une seconde mission.</p>
         </div>
         <ol class="missions">
-          <li><h3>L’application du parking</h3><p>Coder l’application de réservation des places de parking du CIM, avec un plan interactif du site.</p></li>
-          <li><h3>Les heures de pointage</h3><p>Coder une application pour optimiser les heures de pointage du CIM.</p></li>
+          <li><h3>L’application du parking</h3><p>Une application web pour réserver une place de parking du centre sur un plan interactif. Elle utilise une base PostgreSQL. J’ai mis en place la connexion par l’annuaire de l’entreprise (LDAP) et les droits de chaque rôle.</p></li>
+          <li><h3>La conversion des pointages</h3><p>Un outil en Python qui prend les pointages du mois dans Excel et calcule avec un algorithme de waterfill la meilleure distribution du mois suivant. J’ai aussi rajouté des outils de qualité de vie pour suivre le management des affaires de CIM, les heures de pointages et les des manageurs ou encore des courbes statistiques exportables.</p></li>
         </ol>
       </div>
     </section>
@@ -69,9 +70,9 @@
       <h2>Projets</h2>
       <div id="plateau" role="group" aria-roledescription="carrousel" aria-label="Projets"><div id="anneau"></div></div>
       <div id="devant">
-        <button type="button" id="avant" aria-label="Projet précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button type="button" id="avant" aria-label="Projet précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"></path></svg></button>
         <div id="resume"></div>
-        <button type="button" id="apres" aria-label="Projet suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+        <button type="button" id="apres" aria-label="Projet suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg></button>
       </div>
       <ul id="liste"></ul>
       <noscript><p>Cette page a besoin de JavaScript. Mes projets sont aussi sur <a href="https://github.com/EliottSonike">GitHub</a>.</p></noscript>
@@ -81,9 +82,9 @@
       <h2>Contact</h2>
       <div class="deux">
         <form id="message">
-          <label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required>
-          <label for="mail">Adresse mail</label><input id="mail" name="mail" type="email" autocomplete="email" required>
-          <label for="texte">Message</label><textarea id="texte" name="texte" rows="6" required></textarea>
+          <label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required="">
+          <label for="mail">Adresse mail</label><input id="mail" name="mail" type="email" autocomplete="email" required="">
+          <label for="texte">Message</label><textarea id="texte" name="texte" rows="6" required=""></textarea>
           <button type="button" class="bouton" id="envoyer">Envoyer</button>
           <p id="etat" role="status"></p>
         </form>
@@ -93,7 +94,7 @@
     </section>
   </main>
 
-  <main id="fiche" hidden></main>
+  <main id="fiche" hidden=""></main>
 
   <script src="projets/projets.js"></script>
   <script src="js/demos.js"></script>
